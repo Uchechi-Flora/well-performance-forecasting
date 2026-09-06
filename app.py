@@ -160,6 +160,24 @@ table.wpfi-table tr:nth-child(even) td { background: var(--row-terracotta-light)
     .wpfi-report-note strong {
         color: var(--olive) !important;
     }
+        /* Style metric cards on mobile */
+    [data-testid="stMetric"] {
+        background: var(--sage) !important;
+        border: 1px solid var(--sage-line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: var(--muted) !important;
+        font-size: 12px !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: var(--olive) !important;
+        font-size: 20px !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
