@@ -134,6 +134,32 @@ table.wpfi-table tr:nth-child(even) td { background: var(--row-terracotta-light)
     .wpfi-footer {
         margin-bottom: 0 !important;
     }
+        /* Fix Forecast page explanatory text on mobile */
+    .wpfi-eur-note {
+        background: var(--sage) !important;
+        border: 1px solid var(--sage-line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-top: 12px;
+        color: var(--charcoal) !important;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .wpfi-report-note {
+        background: var(--sage) !important;
+        border: 1px solid var(--sage-line);
+        border-radius: 10px;
+        padding: 16px;
+        margin-top: 12px;
+        color: var(--charcoal) !important;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .wpfi-report-note strong {
+        color: var(--olive) !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
@@ -377,9 +403,16 @@ def page_forecasts():
     forecast_df = pd.DataFrame(rows)
     render_html_table(forecast_df)
     download_buttons(forecast_df, "wpfi_forecasts")
-    st.caption("EUR = cumulative production to date + forecasted future production until each well "
-               "crosses its own economic limit. '(min.)' marks wells still above their limit after a "
-               "20-year projection cap — a conservative lower-bound estimate, not a full projection.")
+    st.markdown("""
+<div class="wpfi-eur-note">
+    EUR = cumulative production to date + forecasted future production until each well crosses
+    its own economic limit. '(min.)' marks wells still above their limit after a 20-year projection
+    cap — a conservative lower-bound estimate, not a full projection.
+</div>
+""", unsafe_allow_html=True)
+   # st.caption("EUR = cumulative production to date + forecasted future production until each well "
+         #       "crosses its own economic limit. '(min.)' marks wells still above their limit after a "
+          #      "20-year projection cap — a conservative lower-bound estimate, not a full projection.")
 
     st.write("")
     st.markdown("#### View a well's forecast chart")
@@ -401,12 +434,20 @@ def page_forecasts():
     st.line_chart(chart_df, color=["#556B2F", "#C96F4A"])
 
     st.write("")
-    st.markdown(
-        "**Want a deeper explanation of every well?** Generate a single plain-language PDF "
-        "report covering all 18 wells — decline history, forecasting approach, 12-month "
-        "outlook, and estimated ultimate recovery for each — for anyone who wants more "
-        "insight than a spreadsheet gives."
-    )
+    st.markdown("""
+<div class="wpfi-report-note">
+    <strong>Want a deeper explanation of every well?</strong>
+    Generate a single plain-language PDF report covering all 18 wells — decline history,
+    forecasting approach, 12-month outlook, and estimated ultimate recovery for each —
+    for anyone who wants more insight than a spreadsheet gives.
+</div>
+""", unsafe_allow_html=True)
+    # st.markdown(
+      #   "**Want a deeper explanation of every well?** Generate a single plain-language PDF "
+        # "report covering all 18 wells — decline history, forecasting approach, 12-month "
+       #  "outlook, and estimated ultimate recovery for each — for anyone who wants more "
+       #  "insight than a spreadsheet gives."
+    # )
 
     if st.button("Generate Full WPFI Report (All Wells)"):
         conn = sqlite3.connect(DB_PATH)
